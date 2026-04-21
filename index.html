@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grind Landing</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        background: '#FAF7F2',
+                        foreground: '#2B1810',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['"Instrument Serif"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-foreground font-sans antialiased">
+    <!-- Nav Bar -->
+    <nav class="sticky top-0 z-50 bg-background/90 backdrop-blur-md border-b border-foreground/10">
+        <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="#" class="font-serif text-3xl tracking-tight">Grind.</a>
+            
+            <!-- Desktop Links -->
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium opacity-80">
+                <a href="#about" class="hover:opacity-100 transition-opacity">About</a>
+                <a href="#menu" class="hover:opacity-100 transition-opacity">Menu</a>
+                <a href="#visit" class="hover:opacity-100 transition-opacity">Visit</a>
+            </div>
+
+            <!-- Mobile Hamburger -->
+            <button id="mobile-menu-btn" class="md:hidden flex flex-col justify-center gap-1.5 w-8 h-8 opacity-80 hover:opacity-100">
+                <span class="w-6 h-0.5 bg-foreground block"></span>
+                <span class="w-6 h-0.5 bg-foreground block"></span>
+                <span class="w-6 h-0.5 bg-foreground block"></span>
+            </button>
+        </div>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="md:hidden hidden bg-background border-b border-foreground/10 px-6 py-6 space-y-6 text-lg font-medium absolute w-full left-0">
+            <a href="#about" class="block opacity-80 hover:opacity-100 mobile-link">About</a>
+            <a href="#menu" class="block opacity-80 hover:opacity-100 mobile-link">Menu</a>
+            <a href="#visit" class="block opacity-80 hover:opacity-100 mobile-link">Visit</a>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto px-6">
+        <section class="min-h-screen flex flex-col justify-center py-20">
+            <div class="max-w-4xl">
+                <!-- Eyebrow -->
+                <p class="text-sm font-medium tracking-widest uppercase opacity-70 mb-8 md:mb-12">
+                    A coffee shop for people who care about details.
+                </p>
+                
+                <!-- Headline -->
+                <h1 class="font-serif text-7xl sm:text-8xl md:text-[10rem] lg:text-[12rem] leading-none tracking-tight mb-8 md:mb-10">
+                    Grind.
+                </h1>
+                
+                <!-- Subheadline -->
+                <p class="text-xl md:text-2xl max-w-lg md:max-w-2xl opacity-80 leading-relaxed mb-12">
+                    Single-origin coffee. Considered interiors. Free wifi that actually works.
+                </p>
+                
+                <!-- CTAs -->
+                <div class="flex flex-col sm:flex-row items-start sm:items-center gap-8">
+                    <a href="#visit" class="inline-flex bg-[#D4763E] text-white rounded-full px-8 py-4 hover:bg-[#c26a35] transition-colors text-base font-medium">
+                        Find us
+                    </a>
+                    <a href="#menu" class="text-base font-medium hover:opacity-70 transition-opacity underline underline-offset-4 decoration-[1.5px]">
+                        See the menu
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-24">
+            <h2 class="font-serif text-5xl mb-12">Why Grind</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-24">
+                <div class="text-lg opacity-80 leading-relaxed">
+                    <p>
+                        We believe that a coffee shop should be more than just a place to get caffeinated. 
+                        It should be a refuge. We serve only ethically sourced, single-origin beans, 
+                        roasted in small batches. Our space is intentionally designed for those who appreciate 
+                        good aesthetics and need a calm, inspiring environment to focus, create, or simply pause.
+                    </p>
+                </div>
+                <div>
+                    <ul class="space-y-6 text-lg font-medium opacity-90">
+                        <li class="flex items-start gap-4">
+                            <span class="text-[#D4763E] mt-1 text-xl leading-none">&bull;</span>
+                            <span>Ethically sourced, single-origin beans</span>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <span class="text-[#D4763E] mt-1 text-xl leading-none">&bull;</span>
+                            <span>Designed for long working sessions</span>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <span class="text-[#D4763E] mt-1 text-xl leading-none">&bull;</span>
+                            <span>Quiet hours, 2pm–5pm, Mon–Fri</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Menu Section -->
+        <section id="menu" class="py-24">
+            <h2 class="font-serif text-5xl mb-12">The Menu</h2>
+            <div class="max-w-3xl">
+                <ul class="space-y-6 text-xl">
+                    <li class="flex items-baseline">
+                        <span class="font-medium">Espresso</span>
+                        <span class="flex-1 border-b-[2px] border-dotted border-foreground opacity-20 mx-4"></span>
+                        <span>₹180</span>
+                    </li>
+                    <li class="flex items-baseline">
+                        <span class="font-medium">Flat White</span>
+                        <span class="flex-1 border-b-[2px] border-dotted border-foreground opacity-20 mx-4"></span>
+                        <span>₹220</span>
+                    </li>
+                    <li class="flex items-baseline">
+                        <span class="font-medium">Pour Over</span>
+                        <span class="flex-1 border-b-[2px] border-dotted border-foreground opacity-20 mx-4"></span>
+                        <span>₹280</span>
+                    </li>
+                    <li class="flex items-baseline">
+                        <span class="font-medium">Cold Brew</span>
+                        <span class="flex-1 border-b-[2px] border-dotted border-foreground opacity-20 mx-4"></span>
+                        <span>₹240</span>
+                    </li>
+                    <li class="flex items-baseline">
+                        <span class="font-medium">Matcha Latte</span>
+                        <span class="flex-1 border-b-[2px] border-dotted border-foreground opacity-20 mx-4"></span>
+                        <span>₹260</span>
+                    </li>
+                    <li class="flex items-baseline">
+                        <span class="font-medium">Affogato</span>
+                        <span class="flex-1 border-b-[2px] border-dotted border-foreground opacity-20 mx-4"></span>
+                        <span>₹320</span>
+                    </li>
+                </ul>
+                <p class="mt-12 text-base italic opacity-70">
+                    Prices include GST. Beans change weekly.
+                </p>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="visit" class="py-24 border-t border-foreground/10">
+            <h2 class="font-serif text-5xl mb-12">Come find us</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-24">
+                <div class="flex flex-col justify-between">
+                    <div class="text-lg opacity-80 leading-relaxed mb-12">
+                        <p class="mb-4">
+                            12, Design District, 2nd Floor.<br>
+                            Open 8am–8pm, closed Wednesdays.
+                        </p>
+                    </div>
+                    <div class="flex gap-6 text-base font-medium">
+                        <a href="#" class="underline underline-offset-4 decoration-1 hover:opacity-70 transition-opacity">Instagram</a>
+                        <a href="#" class="underline underline-offset-4 decoration-1 hover:opacity-70 transition-opacity">Are.na</a>
+                    </div>
+                </div>
+                <div>
+                    <!-- Static map placeholder -->
+                    <div class="w-full aspect-video bg-[#EBE5DA] rounded-2xl flex items-center justify-center text-foreground/40 font-medium tracking-widest uppercase text-sm">
+                        Map
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        const links = document.querySelectorAll('.mobile-link');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        links.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
